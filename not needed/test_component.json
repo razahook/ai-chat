@@ -1,0 +1,4 @@
+{
+  "file_path": "frontend/src/components/HelloWorld.jsx",
+  "content": "import React from 'react';\n\nconst HelloWorld = () => {\n  return (\n    <div className=\"hello-world\">\n      <h1>Hello, World!</h1>\n      <p>This component was created by the AI agent with tool access!</p>\n    </div>\n  );\n};\n\nexport default HelloWorld;"
+}

@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(start-all.bat)",
+      "Bash(cmd /c:*)",
+      "Bash(python -m pip install:*)",
+      "Bash(pip show:*)",
+      "Bash(pip check)",
+      "Bash(pip install:*)",
+      "Bash(playwright install)",
+      "Bash(python:*)",
+      "Bash(npm start)",
+      "Bash(curl:*)",
+      "Bash(start-backend.bat)",
+      "Bash(taskkill:*)",
+      "Bash(TASKKILL /F /PID 30992)",
+      "Bash(timeout:*)",
+      "Bash(grep:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(move test_*.py \"not needed/\")",
+      "Bash(mv:*)",
+      "Bash(find:*)",
+      "Bash(sed:*)",
+      "Bash(TASKKILL /F /IM python.exe)",
+      "Bash(TASKKILL /F /PID 29816)",
+      "Bash(TASKKILL /F /PID 35100)",
+      "Bash(wmic:*)",
+      "Bash(TASKKILL /F /PID 2176)",
+      "Bash(start /B python:*)",
+      "Bash(py:*)",
+      "Bash(TASKKILL /F /PID 34924)",
+      "Bash(start test_directory_parsing.html)",
+      "Bash(npm run build:*)",
+      "Bash(TASKKILL /F /PID 8424)",
+      "Bash(start http://localhost:8000)",
+      "Bash(powershell:*)",
+      "Bash(start http://localhost:3000)"
+    ],
+    "deny": []
+  }
+}

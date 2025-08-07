@@ -1,0 +1,40 @@
+Docker not available: Error while fetching server API version: (2, 'CreateFile', 'The system cannot find the file specified.')
+Docker not available: Error while fetching server API version: (2, 'CreateFile', 'The system cannot find the file specified.')
+[OK] All modules imported successfully
+C:\Users\john\Desktop\New folder (5)\backend\main.py:895: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\john\Desktop\New folder (5)\backend\main.py:919: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Will watch for changes in these directories: ['C:\\Users\\john\\Desktop\\New folder (5)\\backend']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [33328] using WatchFiles
+Docker not available: Error while fetching server API version: (2, 'CreateFile', 'The system cannot find the file specified.')
+Docker not available: Error while fetching server API version: (2, 'CreateFile', 'The system cannot find the file specified.')
+[OK] All modules imported successfully
+[OK] OpenAI API key set: sk-proj-QQxpjI5gjRwr...97z0K_PaK9a_2vcUQAEA
+[OK] OpenRouter API key set: sk-or-v1-70b9ce339fc...cadb21f20bc928105308
+[DEBUG] Environment check - OPENROUTER_API_KEY: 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
+[RELOAD] Forced re-import of ai_model_manager
+[OK] All modules imported successfully
+INFO:     Started server process [31112]
+INFO:     Waiting for application startup.
+Starting AI Multi-Model Web Application
+Database initialized
+[INFO] AI Model Manager - OpenRouter key check: SET
+[OK] Adding OpenRouter provider with key: sk-or-v1-70b9ce339fc...cadb21f20bc928105308
+Initialized AI providers: ['openai', 'openrouter', 'gemini', 'glm']
+Sandbox status: local
+Multi-agent system ready
+Application startup complete
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'enhanced_agent_system.py'. Reloading...

@@ -1,0 +1,35 @@
+# Alternative approach: Use browser-use 0.1.23 which doesn't require anyio>=4.9.0
+# This version is more compatible with existing FastAPI ecosystems
+
+# Core FastAPI and ASGI server
+fastapi==0.115.14
+uvicorn[standard]==0.25.0
+python-multipart==0.0.9
+
+# AI and ML providers
+openai==1.58.1
+anthropic==0.41.1
+httpx==0.28.1
+
+# Database and storage
+motor==3.6.0  # MongoDB async driver
+pymongo==4.10.1
+
+# WebSocket support
+websockets==13.1
+
+# Container and sandbox execution removed
+
+# Environment and configuration
+python-dotenv==1.0.1
+pydantic==2.10.4
+
+# CORS and security
+starlette==0.41.3
+
+# Async IO support (compatible version)
+anyio>=3.7.1,<5.0.0
+
+# Browser automation (using older compatible version)
+playwright==1.49.1
+browser-use==0.1.23

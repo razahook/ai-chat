@@ -1,0 +1,59 @@
+/* src/components/DirectoryListing.css */
+.dir-listing-container {
+  background-color: #2a2a2e;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+  color: #e0e0e0;
+  max-width: 600px;
+  margin: 8px 0;
+}
+
+.dir-listing-header {
+  font-weight: 600;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #444;
+  color: #cccccc;
+  font-size: 14px;
+}
+
+.dir-listing {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dir-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease-in-out;
+  font-size: 13px;
+}
+
+.dir-item:hover {
+  background-color: #3c3c42;
+}
+
+.item-icon {
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  color: #88c0d0;
+  font-size: 16px;
+}
+
+.item-name {
+  flex-grow: 1;
+  font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+  color: #e0e0e0;
+}
+
+.item-size {
+  font-size: 0.85em;
+  color: #8f8f8f;
+  font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+  margin-left: 8px;
+}

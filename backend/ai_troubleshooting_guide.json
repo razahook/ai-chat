@@ -1,0 +1,101 @@
+{
+  "troubleshooting_steps": [
+    {
+      "step": 1,
+      "title": "Check Server Status",
+      "description": "Verify that both the main server (port 8000) and MCP server (port 8001) are running",
+      "commands": [
+        "Check if server is running in terminal",
+        "Look for 'MCP SERVER STARTED SUCCESSFULLY' message",
+        "Verify 'AVAILABLE MCP TOOLS' are listed"
+      ]
+    },
+    {
+      "step": 2,
+      "title": "Check API Keys",
+      "description": "Ensure AI provider API keys are properly configured",
+      "commands": [
+        "Check .env file for API keys",
+        "Verify OPENAI_API_KEY is set",
+        "Check other provider keys if using them"
+      ]
+    },
+    {
+      "step": 3,
+      "title": "Test MCP Connection",
+      "description": "Verify MCP server is accessible and tools are available",
+      "commands": [
+        "Visit http://localhost:8000/mcp/tools",
+        "Should see list of available tools",
+        "Look for 'create_file', 'execute_python', etc."
+      ]
+    },
+    {
+      "step": 4,
+      "title": "Check Browser Console",
+      "description": "Look for JavaScript errors in browser developer tools",
+      "commands": [
+        "Open browser developer tools (F12)",
+        "Check Console tab for errors",
+        "Look for network request failures"
+      ]
+    },
+    {
+      "step": 5,
+      "title": "Test Direct API Call",
+      "description": "Try making a direct API call to test AI responsiveness",
+      "commands": [
+        "Use curl or Postman to test /chat endpoint",
+        "Send a simple message asking for MCP tool usage",
+        "Check response for proper AI output"
+      ]
+    }
+  ],
+  "common_issues": [
+    {
+      "issue": "AI doesn't respond at all",
+      "causes": [
+        "Missing or invalid API keys",
+        "Network connectivity issues",
+        "Server not properly started"
+      ],
+      "solutions": [
+        "Check .env file for correct API keys",
+        "Restart the server",
+        "Check internet connection"
+      ]
+    },
+    {
+      "issue": "AI responds but doesn't use MCP tools",
+      "causes": [
+        "MCP server not running",
+        "MCP tools not properly registered",
+        "AI model not configured to use tools"
+      ],
+      "solutions": [
+        "Check MCP server startup logs",
+        "Verify tools are listed in startup",
+        "Try different AI provider/model"
+      ]
+    },
+    {
+      "issue": "Partial responses or timeouts",
+      "causes": [
+        "Network timeouts",
+        "Large response processing",
+        "Server resource constraints"
+      ],
+      "solutions": [
+        "Increase timeout settings",
+        "Check server resources",
+        "Try simpler requests first"
+      ]
+    }
+  ],
+  "test_commands": [
+    "curl http://localhost:8000/health",
+    "curl http://localhost:8000/mcp/tools",
+    "curl -X POST http://localhost:8000/chat -H \"Content-Type: application/json\" -d \"{\"message\": \"test\", \"provider\": \"openai\"}\""
+  ],
+  "generated_at": "2025-08-05T14:30:10.565637"
+}

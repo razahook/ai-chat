@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Directory Listing Parser Test</title>
+</head>
+<body>
+    <h1>Directory Listing Parser Test</h1>
+    <div id="output"></div>
+    
+    <script>
+        // Your exact problematic input
+        const testInput = `{'content': [{'type': 'text', 'text': '{\\n  "content": [\\n    {\\n      "type": "text",\\n      "text": "Directory: .\\\\n[DIR]  .daytona/\\\\n[FILE] .bash_logout (220 bytes)\\\\n[FILE] .bashrc (3526 bytes)\\\\n[FILE] .face (5290 bytes)\\\\n[FILE] .face.icon (5290 bytes)\\\\n[FILE] .profile (807 bytes)\\\\n[FILE] .zshrc"\\n    }\\n  ]\\n}'}]}`;
+        
+        // Simulate the parsing logic from DirectoryListing.jsx
+        function parseDirectoryContent(textContent) {
+            let directoryContent = textContent;
+            
+            // Handle multiple layers of nested JSON structure
+            try {
+                if (typeof textContent === 'string' && textContent.includes('content') && textContent.includes('text')) {
+                    let extracted = textContent;
+                    let maxIterations = 5; // Prevent infinite loops
+                    
+                    // Keep extracting until we find the actual content or hit max iterations
+                    while (maxIterations > 0 && (extracted.includes('"content"') || extracted.includes("'content'"))) {
+                        let newExtracted = null;
+                        
+                        // Pattern 1: Find the deepest "text": "content" (handles escaped JSON)
+                        const deepTextMatch = extracted.match(/"text":\s*"([^"]+(?:\\.[^"]*)*)"/g);
+                        if (deepTextMatch && deepTextMatch.length > 0) {
+                            // Take the last (deepest) match
+                            const lastMatch = deepTextMatch[deepTextMatch.length - 1];
+                            const contentMatch = lastMatch.match(/"text":\s*"([^"]+(?:\\.[^"]*)*)"/);
+                            if (contentMatch) {
+                                newExtracted = contentMatch[1];
+                            }
+                        }
+                        
+                        // Pattern 2: Python dict style 'text': 'content'
+                        if (!newExtracted) {
+                            const pyTextMatch = extracted.match(/'text':\s*'([^']+(?:\\.[^']*)*)'/);
+                            if (pyTextMatch) {
+                                newExtracted = pyTextMatch[1];
+                            }
+                        }
+                        
+                        // Pattern 3: Handle the specific case from your example
+                        if (!newExtracted && extracted.includes('Directory:')) {
+                            // Try to extract just the directory content
+                            const dirMatch = extracted.match(/Directory:[^"'}]+/);
+                            if (dirMatch) {
+                                newExtracted = dirMatch[0];
+                                break; // We found the directory content
+                            }
+                        }
+                        
+                        if (newExtracted && newExtracted !== extracted) {
+                            // Unescape the string content
+                            extracted = newExtracted
+                                .replace(/\\n/g, '\n')
+                                .replace(/\\"/g, '"')
+                                .replace(/\\'/g, "'")
+                                .replace(/\\\\/g, '\\')
+                                .replace(/\\t/g, '\t');
+                            maxIterations--;
+                        } else {
+                            break; // No more extraction possible
+                        }
+                    }
+                    
+                    // If we successfully extracted content, use it
+                    if (extracted !== textContent) {
+                        directoryContent = extracted;
+                    }
+                }
+            } catch (e) {
+                console.log('Failed to parse nested JSON, using original content:', e);
+            }
+            
+            return directoryContent;
+        }
+        
+        // Test the parsing
+        const result = parseDirectoryContent(testInput);
+        
+        // Display results
+        document.getElementById('output').innerHTML = `
+            <h2>Original Input:</h2>
+            <pre style="background: #f0f0f0; padding: 10px; word-wrap: break-word;">${testInput}</pre>
+            
+            <h2>Parsed Result:</h2>
+            <pre style="background: #e8f5e8; padding: 10px;">${result}</pre>
+            
+            <h2>Expected Output:</h2>
+            <pre style="background: #fff0e0; padding: 10px;">Directory: .
+[DIR]  .daytona/
+[FILE] .bash_logout (220 bytes)
+[FILE] .bashrc (3526 bytes)
+[FILE] .face (5290 bytes)
+[FILE] .face.icon (5290 bytes)
+[FILE] .profile (807 bytes)
+[FILE] .zshrc</pre>
+        `;
+    </script>
+</body>
+</html>

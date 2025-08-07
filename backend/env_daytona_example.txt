@@ -1,0 +1,12 @@
+# Daytona.io Configuration
+# Add this to your .env file in the backend directory
+
+# Daytona API Key - Get from https://app.daytona.io/api
+DAYTONA_API_KEY=dtn_756bc2a983248f2c0fc049f5eb97eaa4fa434d18010e6dfee617d4da57d4ae59
+
+# Existing environment variables (keep these)
+# OPENAI_API_KEY=your_openai_key_here
+# ANTHROPIC_API_KEY=your_anthropic_key_here  
+# OPENROUTER_API_KEY=your_openrouter_key_here
+# GOOGLE_API_KEY=your_google_key_here
+# GLM_API_KEY=your_glm_key_here

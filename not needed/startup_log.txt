@@ -1,0 +1,1 @@
+/usr/bin/bash: line 1: start-all.bat: command not found

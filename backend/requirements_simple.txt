@@ -1,0 +1,28 @@
+# Core FastAPI and ASGI server
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+python-multipart
+
+# AI and ML providers
+openai
+anthropic
+httpx
+
+# Database and storage
+motor
+pymongo
+
+# WebSocket support
+websockets
+
+# Container and sandbox execution removed
+
+# Environment and configuration
+python-dotenv
+pydantic
+
+# CORS and security
+starlette
+
+# Browser automation
+playwright

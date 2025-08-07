@@ -1,0 +1,11 @@
+2025-08-05 14:26:55,264 - __main__ - INFO - Starting MCP functionality tests...
+2025-08-05 14:26:55,265 - __main__ - INFO - Test 'file_creation': PASSED - Successfully created test_mcp_output.txt
+2025-08-05 14:26:55,265 - __main__ - INFO - Test 'error_handling_division_by_zero': PASSED - Correctly caught ZeroDivisionError: division by zero
+2025-08-05 14:26:55,265 - __main__ - INFO - Test 'error_handling_file_not_found': PASSED - Correctly caught FileNotFoundError: [Errno 2] No such file or directory: 'nonexistent_file.txt'
+2025-08-05 14:26:55,266 - __main__ - INFO - Test 'error_handling_type_error': PASSED - Correctly caught TypeError: can only concatenate str (not "int") to str
+2025-08-05 14:26:55,266 - __main__ - DEBUG - DEBUG: This is a debug message
+2025-08-05 14:26:55,266 - __main__ - INFO - INFO: This is an info message
+2025-08-05 14:26:55,266 - __main__ - WARNING - WARNING: This is a warning message
+2025-08-05 14:26:55,266 - __main__ - ERROR - ERROR: This is an error message (for testing)
+2025-08-05 14:26:55,267 - __main__ - INFO - Test 'debugging_output': PASSED - Debug info saved to mcp_debug_output.json
+2025-08-05 14:26:55,268 - __main__ - INFO - Test report generated: mcp_test_report.json

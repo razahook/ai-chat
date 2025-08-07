@@ -1,0 +1,3 @@
+Hello World!
+This is a test file to verify task detection is working correctly.
+Created by the improved smart detection system.

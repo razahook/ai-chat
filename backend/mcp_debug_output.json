@@ -1,0 +1,14 @@
+{
+  "system_info": {
+    "python_version": "3.x",
+    "current_directory": "C:\\Users\\john\\Desktop\\working22\\backend",
+    "test_timestamp": "2025-08-05T14:26:55.266484"
+  },
+  "mcp_status": "Testing MCP functionality",
+  "debug_levels": [
+    "INFO",
+    "DEBUG",
+    "WARNING",
+    "ERROR"
+  ]
+}
